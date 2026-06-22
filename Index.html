@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ক্যামেরা পারমিশন টেস্ট</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f2f5;
+            padding: 50px;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        video {
+            border: 2px solid #333;
+            border-radius: 8px;
+            background-color: #000;
+            margin-top: 20px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ক্যামেরা অ্যাক্সেস টেস্ট</h2>
+    <p>নিচের বাটনে ক্লিক করলে ব্রাউজার থেকে ক্যামেরা "Allow" করার অপশন আসবে।</p>
+    
+    <button onclick="startCamera()">ক্যামেরা চালু করুন</button>
+    
+    <div id="status"></div>
+    
+    <br>
+    <video id="webcam" autoplay playsinline width="400" height="300"></video>
+</div>
+
+<script>
+function startCamera() {
+    var statusDiv = document.getElementById('status');
+    var videoElement = document.getElementById('webcam');
+
+    statusDiv.innerText = "অনুমতি চাওয়া হচ্ছে...";
+    statusDiv.style.color = "#555";
+
+    // ব্রাউজারের ক্যামেরা পারমিশন চাওয়ার মূল কোড
+    navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+    .then(function(stream) {
+        statusDiv.innerText = "ক্যামেরা সফলভাবে চালু হয়েছে!";
+        statusDiv.style.color = "green";
+        videoElement.srcObject = stream;
+    })
+    .catch(function(error) {
+        if (error.name === "NotAllowedError") {
+            statusDiv.innerText = "এরর: আপনি ক্যামেরা অ্যাক্সেস 'Block' করেছেন।";
+        } else {
+            statusDiv.innerText = "ক্যামেরা চালু করা যায়নি।";
+        }
+        statusDiv.style.color = "red";
+    });
+}
+</script>
+
+</body>
+</html>
